@@ -1,0 +1,46 @@
+maze = [
+    ["S", ".", "#", "."],
+    ["#", ".", "#", "."],
+    [".", ".", ".", "#"],
+    ["#", "#", ".", "E"]
+]
+
+player_row = 0
+player_col = 0
+
+def show_maze():
+    for row in maze:
+        print(" ".join(row))
+
+print("🧩 MAZE PUZZLE GAME")
+print("Use: w = up, s = down, a = left, d = right")
+
+while True:
+    show_maze()
+    move = input("Your move: ").lower()
+
+    new_row, new_col = player_row, player_col
+
+    if move == "w":
+        new_row -= 1
+    elif move == "s":
+        new_row += 1
+    elif move == "a":
+        new_col -= 1
+    elif move == "d":
+        new_col += 1
+    else:
+        print("Invalid move!")
+        continue
+
+    if (0 <= new_row < 4 and 0 <= new_col < 4 and maze[new_row][new_col] != "#"):
+        maze[player_row][player_col] = "."
+        player_row, player_col = new_row, new_col
+
+        if maze[player_row][player_col] == "E":
+            print("🎉 You escaped the maze!")
+            break
+
+        maze[player_row][player_col] = "S"
+    else:
+        print("🚫 Wall! Try another way.")
